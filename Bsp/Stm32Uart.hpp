@@ -1,6 +1,6 @@
 #pragma once
 #include "IUart.hpp"
-#include "usart.h"          // 只有 BSP 层允许包含 CubeMX 头
+#include "main.h"          // 只取 UART_HandleTypeDef，F1/F4 通用；BSP 层才允许碰 HAL
 
 class Stm32Uart final : public IUart {
 public:

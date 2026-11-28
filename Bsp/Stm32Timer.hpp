@@ -1,6 +1,6 @@
 #pragma once
 #include "ITimer.hpp"
-#include "tim.h"
+#include "main.h"
 
 class Stm32Timer final : public ITimer {
 public:

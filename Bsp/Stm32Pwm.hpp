@@ -1,6 +1,6 @@
 #pragma once
 #include "IPwm.hpp"
-#include "tim.h"
+#include "main.h"
 
 // BSP 层自己完成 TIMx 的时钟、GPIO、时基和通道配置，
 // 因此这个 PWM 通道不依赖 CubeMX 是否配置过该定时器（移植时也少一步）。
