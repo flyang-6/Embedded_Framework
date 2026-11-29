@@ -122,4 +122,4 @@ pyocd reset  -t stm32f103c8
 
 ## 相关仓库
 
-- `My_framework_F407/`（独立仓库）：同一套框架在 STM32F407VET6 上的移植工程
+- **[Embedded_Framework_F407](https://github.com/flyang-6/Embedded_Framework_F407)**：同一套框架在 **STM32F407VET6** 上的移植工程（`Common/`、`Bsp/` 一行未改，只重写组合根）。对应任务书第 5 条"换型号最小移植"，证据见 [docs/F407_Porting_Report.md](docs/F407_Porting_Report.md)。
