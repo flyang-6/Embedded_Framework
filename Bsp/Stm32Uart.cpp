@@ -12,6 +12,39 @@ Stm32Uart* Find(UART_HandleTypeDef* huart) {
     }
     return nullptr;
 }
+
+// RX 引脚开内部上拉：空闲时线路保持高电平。
+// 没有上拉时（CubeMX 默认 NOPULL），对端不发送时引脚悬空，会被附近的
+// PWM/电机噪声干扰出随机字节，表现为不断收到 "bad header/length"。
+void EnableRxPullUp(UART_HandleTypeDef* huart) {
+    GPIO_TypeDef* port = nullptr;
+    uint16_t pin = 0;
+    if (huart->Instance == USART1) {
+        port = GPIOA;
+        pin = GPIO_PIN_10;
+    } else if (huart->Instance == USART2) {
+        port = GPIOA;
+        pin = GPIO_PIN_3;
+    } else if (huart->Instance == USART3) {
+        port = GPIOB;
+        pin = GPIO_PIN_11;
+    } else {
+        return;
+    }
+
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin = pin;
+    gpio.Mode = GPIO_MODE_AF_PP;
+    gpio.Pull = GPIO_PULLUP;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+#if defined(GPIO_AF7_USART1)
+    // F4 才有 AF 选择字段；F1 没有 Alternate 成员，靠上面的 #if 自动跳过。
+    // 注意：不能用 #if defined(STM32F4xx) 判断，某些 CMSIS 版本并不定义这个宏，
+    // 漏掉这行会把引脚的复用功能写成 AF0，直接导致串口收不到数据。
+    gpio.Alternate = GPIO_AF7_USART1;   // F4：USART1/2/3 都挂在 AF7
+#endif
+    HAL_GPIO_Init(port, &gpio);
+}
 }  // namespace
 
 Stm32Uart::Stm32Uart(UART_HandleTypeDef* huart, uint8_t* rx_buf, uint16_t rx_size)
@@ -40,6 +73,7 @@ ErrorCode Stm32Uart::Init(uint32_t baudrate) {
     if (HAL_UART_Init(huart_) != HAL_OK) {
         return ErrorCode::ERR_INIT_FAIL;
     }
+    EnableRxPullUp(huart_);   // 防止 RX 悬空收噪声
     __HAL_UART_ENABLE_IT(huart_, UART_IT_IDLE);   // 空闲中断：判一帧结束
     __HAL_UART_CLEAR_IDLEFLAG(huart_);
     return ErrorCode::OK;

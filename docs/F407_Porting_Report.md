@@ -112,6 +112,8 @@ match: True
 | 4 | `pyocd flash` 报 `No ACK` / `state is RESET` | 连接瞬间芯片在跑旧程序、或复位键被按住 | `pyocd reset` 后重试；必要时按住复位再烧 |
 | 5 | 烧完串口一个字节都没有 | DAP-LINK 的 `RXD`（收板子数据）那根没接 / 接错 | 板子 PA9(TX) → DAP RXD，PA10(RX) → DAP TXD |
 | 6 | 心跳灯不亮 | 这块 VET6 板**没有用户 LED**，只有电源灯 | 用日志 `[HB] tick=N` 作为证据；`BoardLed` 接口保留 |
+| 7 | 串口不断收到 `bad header/length` | PA10（RX）悬空：CubeMX 默认 `NOPULL`，对端不发送时引脚浮空，被舵机 PWM 干扰成随机字节 | 在 `Stm32Uart::Init()` 里给 RX 引脚开内部上拉 |
+| 8 | 加上拉后串口**完全收不到数据** | `EnableRxPullUp` 里用 `#if defined(STM32F4xx)` 判断 F4，但该宏在本工程未定义，导致 `gpio.Alternate` 没赋值 → PA10 的复用功能被写成 **AF0**，USART1_RX 与引脚断开 | 改用 `#if defined(GPIO_AF7_USART1)` 判断；寄存器验证 `AFR[1]` 里 PA10 必须是 7 |
 
 ---
 
