@@ -7,3 +7,6 @@
 [submodule "tasks/task04_helios"]
 	path = tasks/task04_helios
 	url = https://github.com/flyang-6/helios-task04.git
+[submodule "tasks/task02_gimbal_hw"]
+	path = tasks/task02_gimbal_hw
+	url = https://github.com/flyang-6/Gimbal_F407_Hardware.git
