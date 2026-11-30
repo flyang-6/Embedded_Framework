@@ -1,0 +1,3 @@
+[submodule "My_framework_F407"]
+	path = My_framework_F407
+	url = https://github.com/flyang-6/Embedded_Framework_F407.git

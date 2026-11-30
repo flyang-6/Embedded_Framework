@@ -130,6 +130,19 @@ pyocd reset  -t stm32f103c8
 
 ---
 
-## 相关仓库
+## 仓库结构：主仓库 + 子模块
 
-- **[Embedded_Framework_F407](https://github.com/flyang-6/Embedded_Framework_F407)**：同一套框架在 **STM32F407VET6** 上的移植工程（`Common/`、`Bsp/` 一行未改，只重写组合根）。对应任务书第 5 条"换型号最小移植"，证据见 [docs/F407_Porting_Report.md](docs/F407_Porting_Report.md)。
+本仓库是**主仓库**，F407 移植工程作为 **git submodule** 挂在 `My_framework_F407/` 下：
+
+```powershell
+# 克隆时连子模块一起拉
+git clone --recursive https://github.com/flyang-6/Embedded_Framework.git
+
+# 已经 clone 过的，补拉子模块
+git submodule update --init --recursive
+```
+
+| 仓库 | 说明 |
+|---|---|
+| **Embedded_Framework**（本仓库） | STM32F103C8T6 全功能框架 + 全部文档 + 演示视频 |
+| [Embedded_Framework_F407](https://github.com/flyang-6/Embedded_Framework_F407) | 作为子模块挂载，对应任务书第 5 条"换型号最小移植"，证据见 [docs/F407_Porting_Report.md](docs/F407_Porting_Report.md) |
