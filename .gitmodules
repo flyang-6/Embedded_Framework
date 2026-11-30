@@ -1,3 +1,9 @@
 [submodule "My_framework_F407"]
 	path = My_framework_F407
 	url = https://github.com/flyang-6/Embedded_Framework_F407.git
+[submodule "tasks/task03_cartpole"]
+	path = tasks/task03_cartpole
+	url = https://github.com/flyang-6/Helios27_T3_CartPole.git
+[submodule "tasks/task04_helios"]
+	path = tasks/task04_helios
+	url = https://github.com/flyang-6/helios-task04.git

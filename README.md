@@ -5,6 +5,27 @@
 
 > 已在 **STM32F103C8T6** 与 **STM32F407VET6** 两块板子上实机验证。
 
+## 考核任务索引
+
+本仓库是**主仓库**，其他任务的仓库以 **git submodule** 形式挂在下面：
+
+| 目录 | 对应仓库 | 内容 |
+|---|---|---|
+| 仓库根目录 | `Embedded_Framework` | 任务一：C++17 分层框架（UART / I2C / CAN / TIM / PWM + FreeRTOS） |
+| `My_framework_F407/` | `Embedded_Framework_F407` | 任务一·移植：同一套框架跑在 STM32F407VET6 上 |
+| `tasks/task02_gimbal_hw/` | `Gimbal_F407_Hardware` | 任务二：云台硬件工程 |
+| `tasks/task03_cartpole/` | `Helios27_T3_CartPole` | 任务三：CartPole |
+| `tasks/task04_helios/` | `helios-task04` | 任务四 |
+
+```powershell
+# 一次拉全（含所有子模块）
+git clone --recursive https://github.com/flyang-6/Embedded_Framework.git
+
+# 已经 clone 过的
+git submodule update --init --recursive
+```
+
+
 ---
 
 ## 特性
