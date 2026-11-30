@@ -94,6 +94,15 @@ pyocd reset  -t stm32f103c8
 
 ---
 
+## 演示视频
+
+| 视频 | 内容 | 链接 |
+|---|---|---|
+| F103 全功能 | 启动日志、串口回显、CRC 校验失败、CAN 回环、心跳灯 | [media/demo_f103.mp4](media/demo_f103.mp4) |
+| F407 移植 | 同一套框架在 168MHz 上的启动日志、回显、CRC 错误 | [F407 仓库](https://github.com/flyang-6/Embedded_Framework_F407) 的 `media/demo_f407.mp4` |
+
+---
+
 ## 文档
 
 | 文档 | 内容 |
@@ -106,6 +115,7 @@ pyocd reset  -t stm32f103c8
 | [Board_Bringup_Guide.md](docs/Board_Bringup_Guide.md) | 拿到新板子 + CubeMX 从零配到能跑 |
 | [F407_Porting_Report.md](docs/F407_Porting_Report.md) | F407 移植报告（任务书第 5 条的证据） |
 | [Step2_Layering_Refactor.md](docs/Step2_Layering_Refactor.md) | 分层重构记录与踩坑 |
+| [AI_Agent_Session_Log.md](docs/AI_Agent_Session_Log.md) | **AI Agent 协作记录**：分工、决策、验证方式 |
 | [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
 | [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
 

@@ -27,3 +27,5 @@ Thumbs.db
 
 # Windows executables (from PC test)
 *.exe
+# 原始录屏（体积大，只提交 media/ 里的压缩版）
+MP4/
