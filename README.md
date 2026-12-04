@@ -1,87 +1,58 @@
-# Embedded Framework — STM32 C++17 分层框架
+﻿# Embedded Framework 鈥?STM32 C++17 鍒嗗眰妗嗘灦
 
-基于 STM32F103C8T6 的嵌入式软件框架：**C++17 + 面向接口 + FreeRTOS + CMake**。
-外设只通过统一接口暴露，业务代码不直接调用 HAL；换芯片只改一个组合根文件。
+鍩轰簬 STM32F103C8T6 鐨勫祵鍏ュ紡杞欢妗嗘灦锛?*C++17 + 闈㈠悜鎺ュ彛 + FreeRTOS + CMake**銆?澶栬鍙€氳繃缁熶竴鎺ュ彛鏆撮湶锛屼笟鍔′唬鐮佷笉鐩存帴璋冪敤 HAL锛涙崲鑺墖鍙敼涓€涓粍鍚堟牴鏂囦欢銆?
+> 宸插湪 **STM32F103C8T6** 涓?**STM32F407VET6** 涓ゅ潡鏉垮瓙涓婂疄鏈洪獙璇併€?
+## 鑰冩牳浠诲姟绱㈠紩
 
-> 已在 **STM32F103C8T6** 与 **STM32F407VET6** 两块板子上实机验证。
-
-## 考核任务索引
-
-本仓库是**主仓库**，其他任务的仓库以 **git submodule** 形式挂在下面：
-
-| 目录 | 对应仓库 | 内容 |
+鏈粨搴撴槸**涓讳粨搴?*锛屽叾浠栦换鍔＄殑浠撳簱浠?**git submodule** 褰㈠紡鎸傚湪涓嬮潰锛?
+| 鐩綍 | 瀵瑰簲浠撳簱 | 鍐呭 |
 |---|---|---|
-| 仓库根目录 | `Embedded_Framework` | 任务一：C++17 分层框架（UART / I2C / CAN / TIM / PWM + FreeRTOS） |
-| `My_framework_F407/` | `Embedded_Framework_F407` | 任务一·移植：同一套框架跑在 STM32F407VET6 上 |
-| `tasks/task02_gimbal_hw/` | `Gimbal_F407_Hardware` | 任务二：云台硬件工程 |
-| `tasks/task03_cartpole/` | `Helios27_T3_CartPole` | 任务三：CartPole |
-| `tasks/task04_helios/` | `helios-task04` | 任务四 |
+| 浠撳簱鏍圭洰褰?| `Embedded_Framework` | 浠诲姟涓€锛欳++17 鍒嗗眰妗嗘灦锛圲ART / I2C / CAN / TIM / PWM + FreeRTOS锛?|
+| `My_framework_F407/` | `Embedded_Framework_F407` | 浠诲姟涓€路绉绘锛氬悓涓€濂楁鏋惰窇鍦?STM32F407VET6 涓?|
+| `tasks/task02_gimbal_hw/` | `Gimbal_F407_Hardware` | 浠诲姟浜岋細浜戝彴纭欢宸ョ▼ |
+| `tasks/task03_cartpole/` | `Helios27_T3_CartPole` | 浠诲姟涓夛細CartPole |
+| `tasks/task04_helios/` | `helios-task04` | 浠诲姟鍥?|
 
 ```powershell
-# 一次拉全（含所有子模块）
-git clone --recursive https://github.com/flyang-6/Embedded_Framework.git
+# 涓€娆℃媺鍏紙鍚墍鏈夊瓙妯″潡锛?git clone --recursive https://github.com/flyang-6/Embedded_Framework.git
 
-# 已经 clone 过的
+# 宸茬粡 clone 杩囩殑
 git submodule update --init --recursive
 ```
 
 
 ---
 
-## 特性
-
-- **三层架构**：`Common/`（Module，零 HAL 依赖）→ `Bsp/`（板级驱动）→ `App/`（应用/任务）
-- **统一接口**：`IUart` / `II2c` / `ICan` / `ITimer` / `IPwm`，纯虚基类 + 虚析构
-- **统一错误码**：11 种 `ErrorCode`，初始化失败 / 超时 / 校验失败都有明确返回值
-- **统一日志**：`Logger` 通过 `IUart*` 输出，不依赖 `printf` 重定向
-- **外设多方式**：UART（阻塞 + DMA/IDLE）、I2C（阻塞 + 中断）、CAN（阻塞 + 中断）、TIM/PWM（中断）
-- **FreeRTOS**：4 个任务，队列 / 信号量两种通信方式，优先级与栈大小有明确依据
-- **帧协议**：`AA 55 LEN PAYLOAD CRC8`，校验失败返回 `ERR_CHECKSUM_FAIL`
-- **可移植**：F1 ↔ F4 共用 `Common/` 与 `Bsp/`，移植只改 `App/AppInit.cpp` + `Core/`
+## 鐗规€?
+- **涓夊眰鏋舵瀯**锛歚Common/`锛圡odule锛岄浂 HAL 渚濊禆锛夆啋 `Bsp/`锛堟澘绾ч┍鍔級鈫?`App/`锛堝簲鐢?浠诲姟锛?- **缁熶竴鎺ュ彛**锛歚IUart` / `II2c` / `ICan` / `ITimer` / `IPwm`锛岀函铏氬熀绫?+ 铏氭瀽鏋?- **缁熶竴閿欒鐮?*锛?1 绉?`ErrorCode`锛屽垵濮嬪寲澶辫触 / 瓒呮椂 / 鏍￠獙澶辫触閮芥湁鏄庣‘杩斿洖鍊?- **缁熶竴鏃ュ織**锛歚Logger` 閫氳繃 `IUart*` 杈撳嚭锛屼笉渚濊禆 `printf` 閲嶅畾鍚?- **澶栬澶氭柟寮?*锛歎ART锛堥樆濉?+ DMA/IDLE锛夈€両2C锛堥樆濉?+ 涓柇锛夈€丆AN锛堥樆濉?+ 涓柇锛夈€乀IM/PWM锛堜腑鏂級
+- **FreeRTOS**锛? 涓换鍔★紝闃熷垪 / 淇″彿閲忎袱绉嶉€氫俊鏂瑰紡锛屼紭鍏堢骇涓庢爤澶у皬鏈夋槑纭緷鎹?- **甯у崗璁?*锛歚AA 55 LEN PAYLOAD CRC8`锛屾牎楠屽け璐ヨ繑鍥?`ERR_CHECKSUM_FAIL`
+- **鍙Щ妞?*锛欶1 鈫?F4 鍏辩敤 `Common/` 涓?`Bsp/`锛岀Щ妞嶅彧鏀?`App/AppInit.cpp` + `Core/`
 
 ---
 
-## 架构
+## 鏋舵瀯
 
 ```
-┌──────────────────────────────────────────────┐
-│ Application (App/)                           │
-│   AppInit  UartEchoTask  CanEchoTask         │
-│   HeartbeatTask  ServoTask                   │
-└───────────────────┬──────────────────────────┘
-                    │ 只依赖接口（IUart& / ICan& …）
-┌───────────────────▼──────────────────────────┐
-│ Module (Common/)   零 HAL 依赖                │
-│   ErrorCode  Logger  FrameCodec              │
-│   IUart  II2c  ICan  ITimer  IPwm  Servo     │
-└───────────────────▲──────────────────────────┘
-                    │ 实现（override）
-┌───────────────────┴──────────────────────────┐
-│ BSP (Bsp/)   唯一允许包含 HAL 的地方           │
-│   Stm32Uart  Stm32I2c  Stm32Can              │
-│   Stm32Timer  Stm32Pwm  BoardLed             │
-└───────────────────┬──────────────────────────┘
-                    │
-              STM32 HAL / CMSIS
+鈹屸攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?鈹?Application (App/)                           鈹?鈹?  AppInit  UartEchoTask  CanEchoTask         鈹?鈹?  HeartbeatTask  ServoTask                   鈹?鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?                    鈹?鍙緷璧栨帴鍙ｏ紙IUart& / ICan& 鈥︼級
+鈹屸攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈻尖攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?鈹?Module (Common/)   闆?HAL 渚濊禆                鈹?鈹?  ErrorCode  Logger  FrameCodec              鈹?鈹?  IUart  II2c  ICan  ITimer  IPwm  Servo     鈹?鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈻测攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?                    鈹?瀹炵幇锛坥verride锛?鈹屸攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹粹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?鈹?BSP (Bsp/)   鍞竴鍏佽鍖呭惈 HAL 鐨勫湴鏂?          鈹?鈹?  Stm32Uart  Stm32I2c  Stm32Can              鈹?鈹?  Stm32Timer  Stm32Pwm  BoardLed             鈹?鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?                    鈹?              STM32 HAL / CMSIS
 ```
 
 ---
 
-## 目录
+## 鐩綍
 
-| 目录 | 内容 |
+| 鐩綍 | 鍐呭 |
 |---|---|
-| `Common/` | 接口、错误码、日志、帧协议、舵机模型（Module 层） |
-| `Bsp/` | STM32 外设驱动实现（BSP 层） |
-| `App/` | 组合根与 FreeRTOS 任务（Application 层） |
-| `Core/` `Drivers/` `Middlewares/` | STM32CubeMX 生成 / ST HAL / FreeRTOS |
-| `docs/` | 文档（见下） |
+| `Common/` | 鎺ュ彛銆侀敊璇爜銆佹棩蹇椼€佸抚鍗忚銆佽埖鏈烘ā鍨嬶紙Module 灞傦級 |
+| `Bsp/` | STM32 澶栬椹卞姩瀹炵幇锛圔SP 灞傦級 |
+| `App/` | 缁勫悎鏍逛笌 FreeRTOS 浠诲姟锛圓pplication 灞傦級 |
+| `Core/` `Drivers/` `Middlewares/` | STM32CubeMX 鐢熸垚 / ST HAL / FreeRTOS |
+| `docs/` | 鏂囨。锛堣涓嬶級 |
 
 ---
 
-## 快速开始
-
-### 编译
+## 蹇€熷紑濮?
+### 缂栬瘧
 
 ```powershell
 cmake -S . -B build -G "Ninja" `
@@ -89,19 +60,16 @@ cmake -S . -B build -G "Ninja" `
 cmake --build build
 ```
 
-需要 `arm-none-eabi-gcc`（本文用 14.3）与 Ninja。
-
-### 烧录（DAP-LINK / pyOCD）
-
+闇€瑕?`arm-none-eabi-gcc`锛堟湰鏂囩敤 14.3锛変笌 Ninja銆?
+### 鐑у綍锛圖AP-LINK / pyOCD锛?
 ```powershell
 pyocd flash -t stm32f103c8 build/My_framework.elf
 pyocd reset  -t stm32f103c8
 ```
 
-### 串口
+### 涓插彛
 
-115200 / 8N1，接 PA9(TX) / PA10(RX)。上电应看到：
-
+115200 / 8N1锛屾帴 PA9(TX) / PA10(RX)銆備笂鐢靛簲鐪嬪埌锛?
 ```text
 [INFO ][APP] framework boot
 [INFO ][APP] i2c ready (100000Hz)
@@ -111,60 +79,58 @@ pyocd reset  -t stm32f103c8
 [INFO ][APP] framework ready
 ```
 
-发一帧 `AA 55 03 01 02 03 72`（HEX）应原样返回。
-
+鍙戜竴甯?`AA 55 03 01 02 03 72`锛圚EX锛夊簲鍘熸牱杩斿洖銆?
 ---
 
-## 演示视频
+## 婕旂ず瑙嗛
 
-| 视频 | 内容 | 链接 |
+| 瑙嗛 | 鍐呭 | 閾炬帴 |
 |---|---|---|
-| F103 全功能 | 启动日志、串口回显、CRC 校验失败、CAN 回环、心跳灯 | [media/demo_f103.mp4](media/demo_f103.mp4) |
-| F407 移植 | 同一套框架在 168MHz 上的启动日志、回显、CRC 错误 | [F407 仓库](https://github.com/flyang-6/Embedded_Framework_F407) 的 `media/demo_f407.mp4` |
+| F103 鍏ㄥ姛鑳?| 鍚姩鏃ュ織銆佷覆鍙ｅ洖鏄俱€丆RC 鏍￠獙澶辫触銆丆AN 鍥炵幆銆佸績璺崇伅 | [media/demo_f103.mp4](media/demo_f103.mp4) |
+| F407 绉绘 | 鍚屼竴濂楁鏋跺湪 168MHz 涓婄殑鍚姩鏃ュ織銆佸洖鏄俱€丆RC 閿欒 | [F407 浠撳簱](https://github.com/flyang-6/Embedded_Framework_F407) 鐨?`media/demo_f407.mp4` |
 
 ---
 
-## 文档
+## 鏂囨。
 
-| 文档 | 内容 |
+| 鏂囨。 | 鍐呭 |
 |---|---|
-| [Architecture.md](docs/Architecture.md) | 架构图、分层原则、目录树 |
-| [Interface_and_Porting.md](docs/Interface_and_Porting.md) | 接口契约、三种通信方式对照、移植八步 |
-| [CubeMX_Config_Guide.md](docs/CubeMX_Config_Guide.md) | 每个 CubeMX 选项的含义（时钟树、DMA、CAN 位时序、FreeRTOS） |
-| [File_Map.md](docs/File_Map.md) | 逐文件说明（`.h`/`.cpp`/`.s`/`.ld` 各是什么） |
-| [Cpp_Keywords_Guide.md](docs/Cpp_Keywords_Guide.md) | 面向 C 程序员的 C++ 关键字说明 |
-| [Board_Bringup_Guide.md](docs/Board_Bringup_Guide.md) | 拿到新板子 + CubeMX 从零配到能跑 |
-| [F407_Porting_Report.md](docs/F407_Porting_Report.md) | F407 移植报告（任务书第 5 条的证据） |
-| [Step2_Layering_Refactor.md](docs/Step2_Layering_Refactor.md) | 分层重构记录与踩坑 |
-| [AI_Agent_Session_Log.md](docs/AI_Agent_Session_Log.md) | **AI Agent 协作记录**：分工、决策、验证方式 |
-| [Interview_QnA.md](docs/Interview_QnA.md) | **面试题库**：六大主题 31 题，含口语化答案 |
-| [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
-| [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
+| [Architecture.md](docs/Architecture.md) | 鏋舵瀯鍥俱€佸垎灞傚師鍒欍€佺洰褰曟爲 |
+| [Interface_and_Porting.md](docs/Interface_and_Porting.md) | 鎺ュ彛濂戠害銆佷笁绉嶉€氫俊鏂瑰紡瀵圭収銆佺Щ妞嶅叓姝?|
+| [CubeMX_Config_Guide.md](docs/CubeMX_Config_Guide.md) | 姣忎釜 CubeMX 閫夐」鐨勫惈涔夛紙鏃堕挓鏍戙€丏MA銆丆AN 浣嶆椂搴忋€丗reeRTOS锛?|
+| [File_Map.md](docs/File_Map.md) | 閫愭枃浠惰鏄庯紙`.h`/`.cpp`/`.s`/`.ld` 鍚勬槸浠€涔堬級 |
+| [Cpp_Keywords_Guide.md](docs/Cpp_Keywords_Guide.md) | 闈㈠悜 C 绋嬪簭鍛樼殑 C++ 鍏抽敭瀛楄鏄?|
+| [Board_Bringup_Guide.md](docs/Board_Bringup_Guide.md) | 鎷垮埌鏂版澘瀛?+ CubeMX 浠庨浂閰嶅埌鑳借窇 |
+| [F407_Porting_Report.md](docs/F407_Porting_Report.md) | F407 绉绘鎶ュ憡锛堜换鍔′功绗?5 鏉＄殑璇佹嵁锛?|
+| [Step2_Layering_Refactor.md](docs/Step2_Layering_Refactor.md) | 鍒嗗眰閲嶆瀯璁板綍涓庤俯鍧?|
+| [AI_Agent_Session_Log.md](docs/AI_Agent_Session_Log.md) | **AI Agent 鍗忎綔璁板綍**锛氬垎宸ャ€佸喅绛栥€侀獙璇佹柟寮?|
+| [Interview_QnA.md](docs/Interview_QnA.md) | **闈㈣瘯棰樺簱**锛氬叚澶т富棰?31 棰橈紝鍚彛璇寲绛旀 |
+| [Video_Script.md](docs/Video_Script.md) | 娴嬭瘯瑙嗛鎷嶆憚鑴氭湰 |
+| [Journey_Log.md](docs/Journey_Log.md) | 瀛︿範杩囩▼闂瓟 |
 
 ---
 
-## 资源占用
+## 璧勬簮鍗犵敤
 
-| 板子 | RAM | FLASH |
+| 鏉垮瓙 | RAM | FLASH |
 |---|---|---|
-| STM32F103C8T6（全功能） | 16488 B / 20KB（80.5%） | 58360 B / 64KB（89.1%） |
-| STM32F407VET6（最小移植） | 21208 B / 128KB（16.2%） | 38556 B / 512KB（7.4%） |
+| STM32F103C8T6锛堝叏鍔熻兘锛?| 16488 B / 20KB锛?0.5%锛?| 58360 B / 64KB锛?9.1%锛?|
+| STM32F407VET6锛堟渶灏忕Щ妞嶏級 | 21208 B / 128KB锛?6.2%锛?| 38556 B / 512KB锛?.4%锛?|
 
 ---
 
-## 仓库结构：主仓库 + 子模块
-
-本仓库是**主仓库**，F407 移植工程作为 **git submodule** 挂在 `My_framework_F407/` 下：
+## 浠撳簱缁撴瀯锛氫富浠撳簱 + 瀛愭ā鍧?
+鏈粨搴撴槸**涓讳粨搴?*锛孎407 绉绘宸ョ▼浣滀负 **git submodule** 鎸傚湪 `My_framework_F407/` 涓嬶細
 
 ```powershell
-# 克隆时连子模块一起拉
+# 鍏嬮殕鏃惰繛瀛愭ā鍧椾竴璧锋媺
 git clone --recursive https://github.com/flyang-6/Embedded_Framework.git
 
-# 已经 clone 过的，补拉子模块
+# 宸茬粡 clone 杩囩殑锛岃ˉ鎷夊瓙妯″潡
 git submodule update --init --recursive
 ```
 
-| 仓库 | 说明 |
+| 浠撳簱 | 璇存槑 |
 |---|---|
-| **Embedded_Framework**（本仓库） | STM32F103C8T6 全功能框架 + 全部文档 + 演示视频 |
-| [Embedded_Framework_F407](https://github.com/flyang-6/Embedded_Framework_F407) | 作为子模块挂载，对应任务书第 5 条"换型号最小移植"，证据见 [docs/F407_Porting_Report.md](docs/F407_Porting_Report.md) |
+| **Embedded_Framework**锛堟湰浠撳簱锛?| STM32F103C8T6 鍏ㄥ姛鑳芥鏋?+ 鍏ㄩ儴鏂囨。 + 婕旂ず瑙嗛 |
+| [Embedded_Framework_F407](https://github.com/flyang-6/Embedded_Framework_F407) | 浣滀负瀛愭ā鍧楁寕杞斤紝瀵瑰簲浠诲姟涔︾ 5 鏉?鎹㈠瀷鍙锋渶灏忕Щ妞?锛岃瘉鎹 [docs/F407_Porting_Report.md](docs/F407_Porting_Report.md) |
