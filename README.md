@@ -137,6 +137,7 @@ pyocd reset  -t stm32f103c8
 | [F407_Porting_Report.md](docs/F407_Porting_Report.md) | F407 移植报告（任务书第 5 条的证据） |
 | [Step2_Layering_Refactor.md](docs/Step2_Layering_Refactor.md) | 分层重构记录与踩坑 |
 | [AI_Agent_Session_Log.md](docs/AI_Agent_Session_Log.md) | **AI Agent 协作记录**：分工、决策、验证方式 |
+| [Interview_QnA.md](docs/Interview_QnA.md) | **面试题库**：六大主题 31 题，含口语化答案 |
 | [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
 | [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
 
