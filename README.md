@@ -140,6 +140,7 @@ pyocd reset  -t stm32f103c8
 | [Interview_QnA.md](docs/Interview_QnA.md) | **面试题库**：六大主题 31 题，含口语化答案 |
 | [Cpp17_Guide.md](docs/Cpp17_Guide.md) | **C++17 详解**：新特性、嵌入式可用性、本工程用在哪 |
 | [Glossary.md](docs/Glossary.md) | **术语表 + 文件名释义 + 本工程中断清单** |
+| [Pin_Map.md](docs/Pin_Map.md) | **引脚分配表**：F103 / F407 每个脚干什么、谁配置的 |
 | [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
 | [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
 
