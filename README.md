@@ -139,6 +139,7 @@ pyocd reset  -t stm32f103c8
 | [AI_Agent_Session_Log.md](docs/AI_Agent_Session_Log.md) | **AI Agent 协作记录**：分工、决策、验证方式 |
 | [Interview_QnA.md](docs/Interview_QnA.md) | **面试题库**：六大主题 31 题，含口语化答案 |
 | [Cpp17_Guide.md](docs/Cpp17_Guide.md) | **C++17 详解**：新特性、嵌入式可用性、本工程用在哪 |
+| [Glossary.md](docs/Glossary.md) | **术语表 + 文件名释义 + 本工程中断清单** |
 | [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
 | [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
 
