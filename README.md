@@ -142,6 +142,7 @@ pyocd reset  -t stm32f103c8
 | [Glossary.md](docs/Glossary.md) | **术语表 + 文件名释义 + 本工程中断清单** |
 | [Pin_Map.md](docs/Pin_Map.md) | **引脚分配表**：F103 / F407 每个脚干什么、谁配置的 |
 | [Self_Check.md](docs/Self_Check.md) | **自检清单**：动手 9 项 + 30 道题（含答案） |
+| [Interview_Brief.md](docs/Interview_Brief.md) | **面试速览**：10 条必背 + 口述稿 + 追问速答 |
 | [Video_Script.md](docs/Video_Script.md) | 测试视频拍摄脚本 |
 | [Journey_Log.md](docs/Journey_Log.md) | 学习过程问答 |
 
